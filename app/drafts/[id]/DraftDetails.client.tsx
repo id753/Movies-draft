@@ -2,11 +2,13 @@
 
 import { getSingleDraft } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 
 import React from "react";
 
 const DraftDetailsClient = () => {
+  const router = useRouter();
+
   const { id } = useParams<{ id: string }>();
   const {
     data: draft,
@@ -24,8 +26,16 @@ const DraftDetailsClient = () => {
     ? `Updated at: ${draft.updatedAt}`
     : `Created at: ${draft.createdAt}`;
 
+  const handleBack = () => {
+    const isSure = confirm("Are you sure?");
+    if (isSure) {
+      router.back();
+    }
+  };
+
   return (
     <div>
+      <button onClick={handleBack}>Back</button>
       <h2>{draft.title}</h2>
       <p>{draft.content}</p>
       <p>{formattedDate}</p>

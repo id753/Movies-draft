@@ -8,7 +8,7 @@ type DraftItemProps = {
 const DraftItem = (props: DraftItemProps) => {
   return (
     <li>
-      <Link href={`drafts/${props.item.id}`}>{props.item.title}</Link>
+      <Link href={`/drafts/${props.item.id}`}>{props.item.title}</Link>
     </li>
   );
 };

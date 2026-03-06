@@ -17,8 +17,10 @@ export type DraftListResponse = {
 
 axios.defaults.baseURL = "https://next-v1-notes-api.goit.study";
 
-export const getDrafts = async () => {
-  const response = await axios.get<DraftListResponse>("/notes");
+export const getDrafts = async (categoryId?: string) => {
+  const response = await axios.get<DraftListResponse>("/notes", {
+    params: { categoryId },
+  });
   return response.data;
 };
 
