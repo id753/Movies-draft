@@ -1,6 +1,7 @@
 "use client";
 
 import { Category, createDraft, NewDraftData } from "@/lib/api";
+import { useDraftStore } from "@/lib/stores/DraftStore";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
@@ -9,14 +10,27 @@ type DraftFormProps = {
 };
 
 const DraftForm = ({ categories }: DraftFormProps) => {
+  const router = useRouter();
+
+  const { draft, setDraft, clearDraft } = useDraftStore();
+
+  const handleChange = (
+    event: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
+    setDraft({
+      ...draft,
+      [event.target.name]: event.target.value,
+    });
+  };
   const { mutate } = useMutation({
     mutationFn: createDraft,
     onSuccess: () => {
+      clearDraft();
       router.push("/drafts/filter/all");
     },
   });
-
-  const router = useRouter();
   const handleCancel = () => router.push("/drafts/filter/all");
 
   const handleSubmit = (formData: FormData) => {
@@ -27,19 +41,37 @@ const DraftForm = ({ categories }: DraftFormProps) => {
     <form action={handleSubmit}>
       <label>
         Draft Title
-        <input type="text" name="title" />
+        <input
+          type="text"
+          name="title"
+          defaultValue={draft.title}
+          onChange={handleChange}
+        />
       </label>
       <label>
         Content
-        <textarea name="content"></textarea>
+        <textarea
+          name="content"
+          defaultValue={draft.content}
+          onChange={handleChange}
+        ></textarea>
       </label>
       <label>
         My Tags
-        <input type="text" name="tags" />
+        <input
+          type="text"
+          name="tags"
+          defaultValue={draft.tags}
+          onChange={handleChange}
+        />
       </label>
       <label>
         Category
-        <select name="categoryId">
+        <select
+          name="categoryId"
+          defaultValue={draft.categoryId}
+          onChange={handleChange}
+        >
           {categories.map((item) => (
             <option key={item.id} value={item.id}>
               {item.name}
