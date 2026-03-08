@@ -3,6 +3,7 @@ import Link from "next/link";
 
 const DraftSidebar = async () => {
   const categories = await getCategories();
+  console.log("Categories is:", categories);
   return (
     <div>
       <Link href="/drafts/action/create">Create Draft</Link>
