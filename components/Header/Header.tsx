@@ -1,12 +1,13 @@
 import Link from "next/link";
 import React from "react";
+import css from "./Header.module.css";
 
 const Header = () => {
   return (
-    <header>
+    <header className={css.header}>
       <h2>Draft</h2>
       <nav>
-        <ul>
+        <ul className={css.list}>
           <li>
             <Link href="/">Home</Link>
           </li>

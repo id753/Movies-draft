@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  gap: 100px;
+}
+
+.list {
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
+}
