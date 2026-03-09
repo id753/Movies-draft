@@ -1,4 +1,4 @@
-import { api } from "@/app/api/api";
+// lib\api.ts
 import axios from "axios";
 
 export type Draft = {
@@ -31,27 +31,29 @@ export type NewDraftData = {
   tags: string;
 };
 
-// axios.defaults.baseURL = "https://next-v1-notes-api.goit.study";
-axios.defaults.baseURL = "http://localhost:3000/api";
+const nextServer = axios.create({
+  baseURL: "http://localhost:3000/api",
+  withCredentials: true,
+});
 
 export const getDrafts = async (categoryId?: string) => {
-  const response = await api.get<DraftListResponse>("/notes", {
+  const response = await nextServer.get<DraftListResponse>("/drafts", {
     params: { categoryId },
   });
   return response.data;
 };
 
 export const getSingleDraft = async (id: string) => {
-  const response = await api.get<Draft>(`/notes/${id}`);
+  const response = await nextServer.get<Draft>(`/drafts/${id}`);
   return response.data;
 };
 
 export const getCategories = async () => {
-  const response = await api.get<Category[]>("/categories");
+  const response = await nextServer.get<Category[]>("/categories");
   return response.data;
 };
 
 export const createDraft = async (data: NewDraftData) => {
-  const response = await api.post<Draft>("/notes", data);
+  const response = await nextServer.post<Draft>("/drafts", data);
   return response.data;
 };
