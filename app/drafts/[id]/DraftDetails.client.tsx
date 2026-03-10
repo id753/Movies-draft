@@ -39,7 +39,7 @@ const DraftDetailsClient = () => {
   const handleBack = () => {
     // const isSure = confirm("Are you sure?");
     // if (isSure) {
-    router.back();
+    router.push(`/drafts/filter/all`);
     // }
   };
 
@@ -57,7 +57,7 @@ const DraftDetailsClient = () => {
       <h2>{draft.title}</h2>
       <p>{draft.content}</p>
       <p>{formattedDate}</p>
-
+      <button onClick={() => router.push(`/drafts/${id}/edit`)}>Edit</button>
       <button type="button" onClick={handleDelete}>
         Delete
       </button>

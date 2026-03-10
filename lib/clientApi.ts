@@ -6,6 +6,7 @@ export type Draft = {
   content: string;
   categoryId: string;
   userId: string;
+  tags: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -83,6 +84,11 @@ export const createDraft = async (data: NewDraftData) => {
 
 export const deleteDraft = async (id: string) => {
   const response = await nextServer.delete(`/drafts/${id}`);
+  return response.data;
+};
+
+export const editDraft = async (id: string, data: NewDraftData) => {
+  const response = await nextServer.patch(`/drafts/${id}`, data);
   return response.data;
 };
 
