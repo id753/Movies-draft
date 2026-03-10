@@ -81,6 +81,11 @@ export const createDraft = async (data: NewDraftData) => {
   return response.data;
 };
 
+export const deleteDraft = async (id: string) => {
+  const response = await nextServer.delete(`/drafts/${id}`);
+  return response.data;
+};
+
 export const register = async (data: RegisterRequest) => {
   const response = await nextServer.post<User>("/auth/register", data);
   return response.data;
