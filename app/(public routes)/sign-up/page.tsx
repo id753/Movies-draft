@@ -1,19 +1,26 @@
 "use client";
 
 import { ApiError } from "@/app/api/api";
-import { register, RegisterRequest } from "@/lib/api";
+import { register, RegisterRequest } from "@/lib/clientApi";
+import { useAuthStore } from "@/lib/stores/authStore";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const SignUp = () => {
   const router = useRouter();
+
   const [error, setError] = useState("");
+
+  const setUser = useAuthStore((state) => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     try {
       const formValues = Object.fromEntries(formData) as RegisterRequest;
       const res = await register(formValues);
       if (res) {
+        // Записуємо користувача у глобальний стан
+        setUser(res);
+
         router.push("/profile");
       } else {
         setError("Invalid email or password");

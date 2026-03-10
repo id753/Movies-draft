@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import css from "./Header.module.css";
+import AuthNavigation from "../AuthNavigation/AuthNavigation";
 
 const Header = () => {
   return (
@@ -14,18 +15,8 @@ const Header = () => {
           <li>
             <Link href="/drafts/filter/all">Drafts</Link>
           </li>
-          <li>
-            <Link href="/profile">Profile</Link>
-          </li>
-          <li>
-            <Link href="/about">About</Link>
-          </li>
-          <li>
-            <Link href="/sign-in">Login</Link>
-          </li>
-          <li>
-            <Link href="/sign-up">Register</Link>
-          </li>
+
+          <AuthNavigation />
         </ul>
       </nav>
     </header>

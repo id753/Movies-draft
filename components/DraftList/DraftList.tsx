@@ -1,4 +1,4 @@
-import { Draft } from "@/lib/api";
+import { Draft } from "@/lib/clientApi";
 import DraftItem from "../DraftItem/DraftItem";
 
 type DraftListProps = {

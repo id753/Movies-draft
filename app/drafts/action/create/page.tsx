@@ -1,5 +1,5 @@
 import DraftForm from "@/components/DraftForm/DraftForm";
-import { getCategories } from "@/lib/api";
+import { getCategories } from "@/lib/clientApi";
 
 const createDraft = async () => {
   const categories = await getCategories();

@@ -1,6 +1,6 @@
 "use client";
 
-import { getSingleDraft } from "@/lib/api";
+import { getSingleDraft } from "@/lib/clientApi";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 
@@ -39,6 +39,7 @@ const DraftDetailsClient = () => {
       <h2>{draft.title}</h2>
       <p>{draft.content}</p>
       <p>{formattedDate}</p>
+      <button type="submit">Delete</button>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { getSingleDraft } from "@/lib/api";
+import { getSingleDraft } from "@/lib/clientApi";
 import {
   dehydrate,
   HydrationBoundary,
@@ -18,11 +18,6 @@ const DraftDetails = async ({ params }: DraftDetailsProps) => {
     queryKey: ["draft", id],
     queryFn: () => getSingleDraft(id),
   });
-  //   const draft = await getSingleDraft(id);
-
-  //   const formattedDate = draft.updatedAt
-  //     ? `Updated at: ${draft.updatedAt}`
-  //     : `Created at: ${draft.createdAt}`;
 
   return (
     //   щоб використати ці дані в клієнтському компоненті,

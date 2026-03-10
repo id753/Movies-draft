@@ -1,6 +1,6 @@
 "use client";
 
-import { Category, createDraft, NewDraftData } from "@/lib/api";
+import { Category, createDraft, NewDraftData } from "@/lib/clientApi";
 import { useDraftStore } from "@/lib/stores/DraftStore";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";

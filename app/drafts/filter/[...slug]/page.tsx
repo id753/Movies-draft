@@ -1,5 +1,5 @@
 import DraftList from "@/components/DraftList/DraftList";
-import { getDrafts } from "@/lib/api";
+import { getDrafts } from "@/lib/clientApi";
 
 type DraftByCategoryProps = {
   params: Promise<{ slug: string[] }>;

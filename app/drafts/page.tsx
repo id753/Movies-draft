@@ -1,4 +1,4 @@
-import { getDrafts } from "@/lib/api";
+import { getDrafts } from "@/lib/clientApi";
 import React from "react";
 import DraftList from "@/components/DraftList/DraftList";
 

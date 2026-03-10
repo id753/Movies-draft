@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { api, ApiError } from "../../api";
+import { cookies } from "next/headers";
+import { parse } from "cookie";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -7,26 +9,18 @@ export async function POST(req: NextRequest) {
     const apiRes = await api.post("auth/register", body);
 
     const cookieStore = await cookies();
-    // Отримуємо значення set-cookie з хедерів
     const setCookie = apiRes.headers["set-cookie"];
-    // Додаємо перевірку існування setCookie
     if (setCookie) {
-      // Примусово робимо масив
       const cookieArray = Array.isArray(setCookie) ? setCookie : [setCookie];
-      // Проходимось по масиву та парсимо кожне значення
-      // щоб отримати результат у вигляді обʼєкту
       for (const cookieStr of cookieArray) {
         const parsed = parse(cookieStr);
-        // Створюємо налаштування для cookies
         const options = {
           expires: parsed.Expires ? new Date(parsed.Expires) : undefined,
           path: parsed.Path,
           maxAge: Number(parsed["Max-Age"]),
         };
 
-        // Методом cookieStore.set додаємо кукі до нашого запиту
         if (parsed.accessToken) {
-          // cookieStore.set('імʼя ключа',  'значення токену',  додаткові налаштування)
           cookieStore.set("accessToken", parsed.accessToken, options);
         }
         if (parsed.refreshToken) {
@@ -34,7 +28,6 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Тільки якщо є setCookie повертаємо результат
       return NextResponse.json(apiRes.data);
     }
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
