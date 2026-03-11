@@ -6,7 +6,6 @@ import SearchForm from "../SearchForm/SearchForm";
 
 type DraftListProps = {
   drafts: Draft[];
-
   selectedCategoryId: string;
 };
 

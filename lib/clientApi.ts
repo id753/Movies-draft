@@ -20,7 +20,7 @@ export type Draft = {
 
 export type DraftListResponse = {
   notes: Draft[];
-
+  selectedCategoryId: string;
   total: number;
 };
 

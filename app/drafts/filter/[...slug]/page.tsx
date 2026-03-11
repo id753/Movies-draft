@@ -12,7 +12,12 @@ const DraftByCategory = async ({ params }: DraftByCategoryProps) => {
   return (
     <div>
       <h1>Draft list</h1>
-      {response?.notes?.length > 0 && <DraftList drafts={response.notes} />}
+      {response?.notes?.length > 0 && (
+        <DraftList
+          drafts={response.notes}
+          selectedCategoryId={response.selectedCategoryId}
+        />
+      )}
     </div>
   );
 };
